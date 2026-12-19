@@ -1,0 +1,5 @@
+[functions.run-c]
+verify_jwt = true
+
+[functions.corepreneur-mentor]
+verify_jwt = true

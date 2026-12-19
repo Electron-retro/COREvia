@@ -1,0 +1,13 @@
+{
+  "projectId": "72425834",
+  "functions": {
+    "corepreneur-mentor": {
+      "hasChanged": false,
+      "hash": "3d260df5810390ab15db08b4d4b6cb21f39229a49f389c229445ee9b240f2dd8"
+    },
+    "run-c": {
+      "hasChanged": false,
+      "hash": "a06497109579e70898bc94b57c9f3ee1de5d9df9bb366d5508af775ffcfa9dea"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --color-navy-900: #101B35;
+  --color-teal-500: #2563EB;
+  --color-mist-100: #F5F7FA;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.9s ease-out both;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── CoreLab 3D Component Styles ─── */
+
+.component-3d-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.component-3d-body {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.component-3d-hover:hover {
+  transform: perspective(600px) rotateY(18deg) rotateX(-8deg) translateZ(12px);
+}
+
+.component-3d-spin {
+  animation: comp3d-spin 3s linear infinite;
+}
+
+@keyframes comp3d-spin {
+  0% { transform: perspective(600px) rotateY(0deg) rotateX(-5deg); }
+  50% { transform: perspective(600px) rotateY(180deg) rotateX(5deg); }
+  100% { transform: perspective(600px) rotateY(360deg) rotateX(-5deg); }
+}
+
+/* Canvas 3D perspective container */
+.canvas-3d-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+}
+
+.canvas-3d-plane {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+/* Component on canvas — 3D lift effect */
+.canvas-comp-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  will-change: transform;
+}
+
+.canvas-comp-3d.dragging {
+  transform: scale(1.08) translateZ(20px);
+  z-index: 100;
+  filter: brightness(1.1);
+}
+
+.canvas-comp-3d.selected {
+  outline: 2px dashed rgba(13, 148, 136, 0.7);
+  outline-offset: 5px;
+  border-radius: 10px;
+  z-index: 60;
+}
+
+.canvas-comp-3d.hover-tilt {
+  transform: perspective(600px) rotateY(6deg) rotateX(-4deg) translateZ(6px);
+}
+
+/* 3D wire animation */
+@keyframes wire-pulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.6; }
+}
+
+.wire-active {
+  animation: wire-pulse 2s ease-in-out infinite;
+}
+
+/* Connection success flash */
+@keyframes wire-flash-ring {
+  0% { stroke-opacity: 0.8; stroke-width: 4; }
+  100% { stroke-opacity: 0; stroke-width: 16; }
+}
+
+.wire-flash-ring {
+  animation: wire-flash-ring 0.9s ease-out forwards;
+}
+
+@keyframes wire-flash-body {
+  0%, 60% { filter: drop-shadow(0 0 5px rgba(251,191,36,0.9)); }
+  100% { filter: none; }
+}
+
+.wire-just-connected {
+  animation: wire-flash-body 0.9s ease-out forwards;
+}
+
+/* Pin node 3D effect */
+.pin-node-3d {
+  transition: all 0.2s ease-out;
+  background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb, #1e40af) !important;
+  box-shadow: 0 1px 4px rgba(37,99,235,0.4), inset 0 1px 0 rgba(255,255,255,0.3) !important;
+}
+
+.pin-node-3d:hover {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.2), 0 2px 6px rgba(37,99,235,0.5) !important;
+}
+
+.pin-node-3d.active {
+  background: radial-gradient(circle at 30% 30%, #fde047, #fbbf24, #d97706) !important;
+  box-shadow: 0 0 0 4px rgba(251,191,36,0.3), 0 2px 8px rgba(251,191,36,0.5) !important;
+  transform: scale(1.3);
+}
+
+/* Larger touch targets for pins on mobile */
+@media (pointer: coarse) {
+  .pin-node-3d {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}
